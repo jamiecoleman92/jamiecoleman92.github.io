@@ -1,3 +1,36 @@
+/* ---------- Theme variables (light is the default) ---------- */
+:root {
+  --bg: #f5f5f5;
+  --surface: #fff;
+  --text: #4e4e4e;
+  --text-strong: #1e1e1e;
+  --tint: #cde1f8;
+  --accent-text: #0078ff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --text: #c3cbd6;
+  --text-strong: #f0f3f6;
+  --tint: #1d3557;
+  --accent-text: #4da3ff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #c3cbd6;
+    --text-strong: #f0f3f6;
+    --tint: #1d3557;
+    --accent-text: #4da3ff;
+    color-scheme: dark;
+  }
+}
+
 /*
   Theme Name: DevFolio
   Theme URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
@@ -20,8 +53,8 @@
   width: 100%;
 }
 body {
-  background-color: #f5f5f5;
-  color: #4e4e4e;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 h1,
@@ -30,16 +63,16 @@ h3,
 h4,
 h5,
 h6 {
-  color: #1e1e1e;
+  color: var(--text-strong);
 }
 
 a {
-  color: #1e1e1e;
+  color: var(--text-strong);
   transition: all 0.5s ease-in-out;
 }
 
 a:hover {
-  color: #0078ff;
+  color: var(--accent-text);
   text-decoration: none;
   transition: all 0.5s ease-in-out;
 }
@@ -49,7 +82,7 @@ a:hover {
 }
 
 .color-a {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .color-d {
@@ -57,7 +90,7 @@ a:hover {
 }
 
 .color-text-a {
-  color: #4e4e4e;
+  color: var(--text);
 }
 
 .box-shadow,
@@ -70,7 +103,7 @@ a:hover {
 
 .box-shadow-a,
 .button:hover {
-  box-shadow: 0 0 0 4px #cde1f8;
+  box-shadow: 0 0 0 4px var(--tint);
 }
 
 .display-5 {
@@ -100,7 +133,7 @@ a:hover {
 }
 
 .overlay-mf {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
 }
 
 .overlay-mf {
@@ -147,7 +180,7 @@ a:hover {
 
 .title-s {
   font-weight: 600;
-  color: #1e1e1e;
+  color: var(--text-strong);
   font-size: 1.1rem;
 }
 
@@ -164,13 +197,13 @@ a:hover {
 }
 
 .subtitle-a {
-  color: #4e4e4e;
+  color: var(--text);
 }
 
 .line-mf {
   width: 40px;
   height: 5px;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   margin: 0 auto;
 }
 
@@ -189,7 +222,7 @@ a:hover {
   content: '';
   position: absolute;
   height: 3px;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   width: 100px;
   bottom: -12px;
 }
@@ -203,7 +236,7 @@ a:hover {
 .box-shadow-full {
   padding: 3rem 1.25rem;
   position: relative;
-  background-color: #fff;
+  background-color: var(--surface);
   margin-bottom: 3rem;
   z-index: 2;
   box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.06), 0 2px 5px 0 rgba(0, 0, 0, 0.2);
@@ -231,9 +264,9 @@ a:hover {
 }
 
 .socials .ico-circle:hover {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   color: #fff;
-  box-shadow: 0 0 0 3px #cde1f8;
+  box-shadow: 0 0 0 3px var(--tint);
   transition: all 500ms ease;
 }
 
@@ -256,7 +289,7 @@ a:hover {
 }
 
 .list-ico span {
-  color: #0078ff;
+  color: var(--accent-text);
   margin-right: 10px;
 }
 
@@ -289,19 +322,19 @@ a:hover {
   width: 18px;
   height: 7px;
   margin: 5px 5px;
-  background: #cde1f8;
-  border: 0px solid #cde1f8;
+  background: var(--tint);
+  border: 0px solid var(--tint);
   display: block;
   transition: all 0.6s ease-in-out;
   cursor: pointer;
 }
 
 .owl-theme .owl-dots .owl-dot:hover span {
-  background-color: #cde1f8;
+  background-color: var(--tint);
 }
 
 .owl-theme .owl-dots .owl-dot.active span {
-  background-color: #1B1B1B;
+  background-color: var(--text-strong);
   width: 25px;
 }
 
@@ -317,7 +350,7 @@ a:hover {
   position: fixed;
   width: 42px;
   height: 42px;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   opacity: .7;
   font-size: 1.6rem;
   line-height: 1.5;
@@ -365,7 +398,7 @@ a:hover {
   bottom: 0;
   z-index: 9999;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
 }
 
 #preloader:before {
@@ -373,7 +406,7 @@ a:hover {
   position: fixed;
   top: calc(50% - 30px);
   left: calc(50% - 30px);
-  border: 6px solid #f2f2f2;
+  border: 6px solid var(--bg);
   border-top: 6px solid #0078ff;
   border-radius: 50%;
   width: 60px;
@@ -449,7 +482,7 @@ a:hover {
 
 .navbar-b.navbar-trans .nav-link:hover,
 .navbar-b.navbar-reduce .nav-link:hover {
-  color: #1B1B1B;
+  color: var(--text-strong);
 }
 
 .navbar-b.navbar-trans .nav-link:hover:before,
@@ -485,36 +518,36 @@ a:hover {
 
 .navbar-b.navbar-reduce {
   transition: all .5s ease-in-out;
-  background-color: #fff;
+  background-color: var(--surface);
   padding-top: 15px;
   padding-bottom: 15px;
 }
 
 .navbar-b.navbar-reduce .nav-link {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .navbar-b.navbar-reduce .nav-link:before {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
 }
 
 .navbar-b.navbar-reduce .nav-link:hover {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .navbar-b.navbar-reduce .show > .nav-link,
 .navbar-b.navbar-reduce .active > .nav-link,
 .navbar-b.navbar-reduce .nav-link.show,
 .navbar-b.navbar-reduce .nav-link.active {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .navbar-b.navbar-reduce .navbar-brand {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .navbar-b.navbar-reduce .navbar-toggler span {
-  background-color: #1B1B1B;
+  background-color: var(--text-strong);
 }
 
 .navbar-b .navbar-brand {
@@ -542,13 +575,13 @@ a:hover {
 }
 
 .navbar-b .dropdown-menu .dropdown-item:hover {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   color: #fff;
   transition: all 500ms ease;
 }
 
 .navbar-b .dropdown-menu .dropdown-item.active {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
 }
 
 /*--/ Hamburger Navbar /--*/
@@ -662,7 +695,7 @@ a:hover {
 
 .intro-single .breadcrumb {
   background-color: transparent;
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .intro-single .breadcrumb .breadcrumb-item:before {
@@ -695,11 +728,11 @@ a:hover {
 }
 
 .skill-mf span {
-  color: #4e4e4e;
+  color: var(--text);
 }
 
 .skill-mf .progress {
-  background-color: #cde1f8;
+  background-color: var(--tint);
   margin: .5rem 0 1.2rem 0;
   border-radius: 0;
   height: .7rem;
@@ -707,7 +740,7 @@ a:hover {
 
 .skill-mf .progress .progress-bar {
   height: .7rem;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
 }
 
 /*======================================
@@ -715,7 +748,7 @@ a:hover {
 ======================================*/
 
 .service-box {
-  background-color: #fff;
+  background-color: var(--surface);
   padding: 2.5rem 1.3rem;
   border-radius: 1rem;
   margin-bottom: 3rem;
@@ -724,13 +757,13 @@ a:hover {
 .service-box:hover .ico-circle {
   transition: all 500ms ease;
   color: #fff;
-  background-color: #0078ff;
-  box-shadow: 0 0 0 10px #cde1f8;
+  background-color: var(--accent-text);
+  box-shadow: 0 0 0 10px var(--tint);
 }
 
 .service-box .service-ico {
   margin-bottom: 1rem;
-  color: #1e1e1e;
+  color: var(--text-strong);
 }
 
 .service-box .ico-circle {
@@ -746,7 +779,7 @@ a:hover {
 }
 
 .service-box .s-description {
-  color: #4e4e4e;
+  color: var(--text);
 }
 
 /*======================================
@@ -766,7 +799,7 @@ a:hover {
   height: 60px;
   width: 60px;
   line-height: 1.8;
-  box-shadow: 0 0 0 10px #cde1f8;
+  box-shadow: 0 0 0 10px var(--tint);
 }
 
 .counter-num .counter {
@@ -782,7 +815,7 @@ a:hover {
   margin-bottom: 3rem;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  background-color: #fff;
+  background-color: var(--surface);
 }
 
 .work-box:hover img {
@@ -805,22 +838,22 @@ a:hover {
 }
 
 .work-content .w-more {
-  color: #4e4e4e;
+  color: var(--text);
   font-size: .8rem;
 }
 
 .work-content .w-more .w-ctegory {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .work-content .w-like {
   font-size: 2.5rem;
-  color: #0078ff;
+  color: var(--accent-text);
   float: right;
 }
 
 .work-content .w-like a {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .work-content .w-like .num-like {
@@ -863,8 +896,8 @@ a:hover {
 
 .testimonial-box .comit {
   font-size: 2rem;
-  color: #0078ff;
-  background-color: #fff;
+  color: var(--accent-text);
+  background-color: var(--surface);
   width: 52px;
   height: 52px;
   display: block;
@@ -900,7 +933,7 @@ a:hover {
   color: #fff;
   padding: 0 15px 5px;
   overflow: hidden;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   border-radius: 4px;
 }
 
@@ -919,7 +952,7 @@ a:hover {
 }
 
 .card-blog .card-description {
-  color: #4e4e4e;
+  color: var(--text);
 }
 
 .card-blog .post-author {
@@ -927,7 +960,7 @@ a:hover {
 }
 
 .card-blog .post-date {
-  color: #4e4e4e;
+  color: var(--text);
   display: inline-block;
   float: right;
 }
@@ -941,7 +974,7 @@ a:hover {
 .box-comments,
 .widget-sidebar {
   padding: 2rem;
-  background-color: #fff;
+  background-color: var(--surface);
   margin-bottom: 3rem;
 }
 
@@ -964,11 +997,11 @@ a:hover {
 }
 
 .blog-wrapper .post-meta ul a {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .blog-wrapper .post-meta ul span {
-  color: #1e1e1e;
+  color: var(--text-strong);
 }
 
 .blog-wrapper .blockquote {
@@ -1004,11 +1037,11 @@ a:hover {
 }
 
 .box-comments .list-comments a {
-  color: #0078ff;
+  color: var(--accent-text);
 }
 
 .box-comments .list-comments span {
-  color: #1e1e1e;
+  color: var(--text-strong);
   font-style: italic;
 }
 
@@ -1038,19 +1071,19 @@ a:hover {
   width: 10px;
   height: 1px;
   left: 0;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   top: 20px;
 }
 
 .sidebar-search input {
-  background-color: #fff;
+  background-color: var(--surface);
   border-radius: 0;
   transition: all 0.5s ease-in-out;
 }
 
 .sidebar-search .btn-search {
-  background-color: #0078ff;
-  border-color: #0078ff;
+  background-color: var(--accent-text);
+  border-color: var(--accent-text);
   border-radius: 0;
   padding-left: 20px;
   padding-right: 20px;
@@ -1058,7 +1091,7 @@ a:hover {
 
 .widget-tags ul li {
   display: inline-block;
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   padding: .2rem .6rem;
   margin-bottom: .5rem;
   border-radius: 15px;
@@ -1107,7 +1140,7 @@ footer .credits a {
 ======================================*/
 
 #sendmessage {
-  color: #0078ff;
+  color: var(--accent-text);
   border: 1px solid #0078ff;
   display: none;
   text-align: center;
@@ -1171,9 +1204,9 @@ footer .credits a {
 }
 
 .button-a {
-  background-color: #0078ff;
+  background-color: var(--accent-text);
   color: #fff;
-  border-color: #cde1f8;
+  border-color: var(--tint);
 }
 
 .button-big {
@@ -1276,5 +1309,89 @@ footer .credits a {
 @media (max-width: 768px) {
   .back-to-top {
     bottom: 15px;
+  }
+}
+/* ---------- Theme overrides and toggle ---------- */
+/* Bootstrap sets its own white card background */
+.card,
+.modal-content,
+.form-control {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.theme-item {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0.5rem 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* The conference logos are a transparent PNG with dark artwork: give them a light panel in dark mode */
+:root[data-theme="dark"] img.logos {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) img.logos {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+  }
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+/* Light theme shows the moon (switch to dark); dark theme shows the sun (switch to light) */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+/* In the collapsed mobile menu, line the icon up with the text links */
+@media (max-width: 767.98px) {
+  .theme-toggle {
+    padding-left: 0;
   }
 }
